@@ -157,7 +157,12 @@
         const score = Number(item?.score) || this.normalize.getTierScore(item?.tier || 'unknown');
         const existing = this.queue.find((q) => q.norm === norm);
         if (existing) {
-          if (prioritizeFront && score > existing.score) { existing.score = score; changed = true; }
+          if (prioritizeFront && score > existing.score) {
+            existing.score = score;
+            existing.source = source;
+            if (item?.tier) existing.tier = item.tier;
+            changed = true;
+          }
           continue;
         }
         this.queue.push({ word: word.trim(), norm, tier: item?.tier || 'unknown', source, score });
@@ -231,6 +236,22 @@
           if (this.normalize.isGoldOrRedTier(result.tier)) this.highTierCount += 1;
           this.currentDelayMs = Math.max(this.baseDelayMs, this.currentDelayMs - 15);
           this.recentHits = [{ word, tier: result.tier || 'rare', points: result.points || 0 }, ...this.recentHits].slice(0, 8);
+
+          // Dynamic Pattern Extrapolation on Hit (only for high-tier hits)
+          if (this.tricks && typeof this.tricks.extrapolatePattern === 'function' && ['rare', 'deepcut', 'krillion'].includes(result.tier)) {
+            const extrapolated = this.tricks.extrapolatePattern(word, 15);
+            if (extrapolated.length > 0) {
+              const boostScore = result.tier === 'krillion' ? 105 : (result.tier === 'deepcut' ? 95 : 85);
+              const extraCandidates = extrapolated.map((w) => ({
+                word: w,
+                tier: result.tier,
+                source: `extrapolate:${word}`,
+                score: boostScore
+              }));
+              this.enqueueCandidates(extraCandidates, true);
+              this.statusText = `Extrapolated +${extraCandidates.length} for ${word}!`;
+            }
+          }
         } else if (!result.accepted && !result.dup && !result.suggest && src) {
           const misses = (this.sourceMissStreak.get(src) || 0) + 1;
           this.sourceMissStreak.set(src, misses);

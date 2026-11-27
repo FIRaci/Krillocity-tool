@@ -7,8 +7,9 @@
    * Harvests full race lineups and all other racers' top answers from /results and .kb-reveal DOM.
    */
   class PromptHarvester {
-    constructor({ normalize, sendMessage, onHarvested }) {
+    constructor({ normalize, tricks, sendMessage, onHarvested }) {
       this.normalize = normalize;
+      this.tricks = tricks || null;
       this.sendMessage = sendMessage;
       this.onHarvested = onHarvested || (() => {});
       this.lineups = new Map();

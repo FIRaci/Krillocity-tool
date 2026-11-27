@@ -364,3 +364,143 @@ test('v3 tricks & constraint filter: ISO papers, MiGs, MP guns, one-word/numbere
   assert.ok(emoS.includes('schadenfreude'));
   assert.ok(!emoS.includes('nostalgia'));
 });
+
+test('v5 dynamic pattern extrapolation, contextual seasonal filters, and tank/movie/isotope tricks', async (t) => {
+  // 1. Dynamic Extrapolations (including hyphenated strings)
+  const mGuns = tricks.extrapolatePattern('m1 gun');
+  assert.ok(mGuns.includes('m2 gun'));
+  assert.ok(mGuns.includes('m5 gun'));
+  assert.ok(!mGuns.includes('m1 gun'));
+
+  const sawMovies = tricks.extrapolatePattern('saw 2');
+  assert.ok(sawMovies.includes('saw 1'));
+  assert.ok(sawMovies.includes('saw 3'));
+  assert.ok(sawMovies.includes('saw 10'));
+
+  const migs = tricks.extrapolatePattern('mig 21');
+  assert.ok(migs.includes('mig 15'));
+  assert.ok(migs.includes('mig 29'));
+
+  const apollos = tricks.extrapolatePattern('apollo 11');
+  assert.ok(apollos.includes('apollo 13'));
+  assert.ok(apollos.includes('apollo 1'));
+
+  const tanks = tricks.extrapolatePattern('T-34');
+  assert.ok(tanks.includes('t 54'));
+  assert.ok(tanks.includes('t 72'));
+
+  const jets = tricks.extrapolatePattern('F-16');
+  assert.ok(jets.includes('f15 plane') || jets.includes('f 15'));
+
+  const panzers = tricks.extrapolatePattern('panzer 4');
+  assert.ok(panzers.includes('panzer 1'));
+  assert.ok(panzers.includes('panzer 8'));
+
+  const isotopes = tricks.extrapolatePattern('uranium-235');
+  assert.ok(isotopes.includes('uranium 238'));
+
+  const romans = tricks.extrapolatePattern('henry viii');
+  assert.ok(romans.includes('henry i'));
+  assert.ok(romans.includes('henry iv'));
+
+  // Paper test: must return a0 paper..a10 paper and NOT a 1 paper
+  const papers = tricks.extrapolatePattern('a4 paper');
+  assert.ok(papers.includes('a0 paper'));
+  assert.ok(papers.includes('a10 paper'));
+  assert.ok(!papers.includes('a 1 paper'));
+
+  const numbers = tricks.extrapolatePattern('5');
+  assert.ok(numbers.includes('1'));
+  assert.ok(numbers.includes('7'));
+
+  // 2. Contextual & Seasonal Filters
+  const cWinter = constraints.parsePromptConstraints('Name an article of winter clothing');
+  assert.equal(cWinter.isWinter, true);
+  assert.equal(constraints.matchesPromptConstraints('parka', cWinter), true);
+  assert.equal(constraints.matchesPromptConstraints('mittens', cWinter), true);
+  assert.equal(constraints.matchesPromptConstraints('ushanka', cWinter), true);
+  assert.equal(constraints.matchesPromptConstraints('ao dai', cWinter), false);
+  assert.equal(constraints.matchesPromptConstraints('bikini', cWinter), false);
+
+  const cSummer = constraints.parsePromptConstraints('Name one piece of summer clothing');
+  assert.equal(cSummer.isSummer, true);
+  assert.equal(constraints.matchesPromptConstraints('ao dai', cSummer), true);
+  assert.equal(constraints.matchesPromptConstraints('bikini', cSummer), true);
+  assert.equal(constraints.matchesPromptConstraints('parka', cSummer), false);
+  assert.equal(constraints.matchesPromptConstraints('snow boots', cSummer), false);
+  assert.equal(constraints.matchesPromptConstraints('ushanka', cSummer), false);
+
+  const cIndoor = constraints.parsePromptConstraints('Name an indoor sport or game');
+  assert.equal(cIndoor.isIndoor, true);
+  assert.equal(constraints.matchesPromptConstraints('chess', cIndoor), true);
+  assert.equal(constraints.matchesPromptConstraints('surfing', cIndoor), false);
+
+  const cOutdoor = constraints.parsePromptConstraints('Name an outdoor athletics sport');
+  assert.equal(cOutdoor.isOutdoor, true);
+  assert.equal(constraints.matchesPromptConstraints('surfing', cOutdoor), true);
+  assert.equal(constraints.matchesPromptConstraints('billiards', cOutdoor), false);
+
+  // Vowel & Consonant start tests (not just 'A')
+  const cVowel = constraints.parsePromptConstraints('Name a fruit that begins with a vowel');
+  assert.equal(cVowel.startsWithVowel, true);
+  assert.equal(cVowel.startsWith, null); // Must not erroneously capture 'a'
+  assert.equal(constraints.matchesPromptConstraints('orange', cVowel), true);
+  assert.equal(constraints.matchesPromptConstraints('apple', cVowel), true);
+  assert.equal(constraints.matchesPromptConstraints('banana', cVowel), false);
+
+  const cConsonant = constraints.parsePromptConstraints('Name a fruit that begins with a consonant');
+  assert.equal(cConsonant.startsWithConsonant, true);
+  assert.equal(cConsonant.startsWith, null);
+  assert.equal(constraints.matchesPromptConstraints('banana', cConsonant), true);
+  assert.equal(constraints.matchesPromptConstraints('orange', cConsonant), false);
+
+  // Letter containment: "containing a berry" must NOT trigger containsLetter: 'a'
+  const cBerry = constraints.parsePromptConstraints('Name a dessert containing a berry');
+  assert.equal(cBerry.containsLetter, null);
+  assert.equal(constraints.matchesPromptConstraints('blueberry pie', cBerry), true);
+
+  const cContainX = constraints.parsePromptConstraints('Name any word containing the letter x');
+  assert.equal(cContainX.containsLetter, 'x');
+  assert.equal(constraints.matchesPromptConstraints('fox', cContainX), true);
+  assert.equal(constraints.matchesPromptConstraints('dog', cContainX), false);
+
+  // 3. New Trick rules & exclusions
+  const movieTricks = tricks.generateTrickAnswers('Name a movie sequel').map((x) => x.word);
+  assert.ok(movieTricks.includes('saw 2'));
+  assert.ok(movieTricks.includes('fast and furious 6'));
+
+  const gameTricks = tricks.generateTrickAnswers('Name a famous video game').map((x) => x.word);
+  assert.ok(gameTricks.includes('final fantasy 7'));
+  assert.ok(gameTricks.includes('grand theft auto 5'));
+
+  // Exclusions: "tank top brand" must NOT trigger combat tanks
+  const tankTopTricks = tricks.generateTrickAnswers('Name a tank top brand');
+  assert.equal(tankTopTricks.length, 0);
+
+  const tankTricks = tricks.generateTrickAnswers('Name an armored combat tank').map((x) => x.word);
+  assert.ok(tankTricks.includes('t 34'));
+  assert.ok(tankTricks.includes('panzer 4'));
+
+  const isoTricks = tricks.generateTrickAnswers('Name a radioactive isotope').map((x) => x.word);
+  assert.ok(isoTricks.includes('uranium 235'));
+  assert.ok(isoTricks.includes('carbon 14'));
+
+  // 4. AutoRunner extrapolation in action on accepted hit
+  const runner = new AutoRunner({
+    normalize, tricks, constraints,
+    dom: { isAnsweringActive: () => true, submitWord: () => true },
+    sendMessage: async () => ({ ok: true })
+  });
+  t.after(() => runner.stopTimer());
+
+  await runner.onPromptChanged('Name a weapon you can hold');
+  runner.onAnswerResult({
+    accepted: true,
+    submittedWord: 'm1 gun',
+    tier: 'deepcut',
+    points: 85,
+    promptText: 'Name a weapon you can hold'
+  });
+  assert.ok(runner.queue.some((q) => q.word === 'm2 gun' && q.source === 'extrapolate:m1 gun'));
+});
+

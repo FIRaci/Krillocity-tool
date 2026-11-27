@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "description": "Expanded curated seed bank with full Vietnamese cuisine, airlines, subway cities, conditional countries, seasons, and obscure global answers.",
   "categories": [
     {
@@ -5825,6 +5825,11 @@
           "word": "ascot",
           "tier": "deepcut"
         }
+      ],
+      "excludeKeywords": [
+        "winter",
+        "cold weather",
+        "snow"
       ]
     },
     {
@@ -9604,6 +9609,243 @@
         {
           "word": "black belt",
           "tier": "deepcut"
+        }
+      ]
+    },
+    {
+      "id": "winter-clothing",
+      "keywords": [
+        "winter clothing",
+        "winter clothes",
+        "cold weather clothing",
+        "winter garment",
+        "cold clothing",
+        "snow clothing"
+      ],
+      "answers": [
+        {
+          "word": "parka",
+          "tier": "deepcut"
+        },
+        {
+          "word": "balaclava",
+          "tier": "deepcut"
+        },
+        {
+          "word": "puffer jacket",
+          "tier": "deepcut"
+        },
+        {
+          "word": "earmuffs",
+          "tier": "deepcut"
+        },
+        {
+          "word": "mittens",
+          "tier": "rare"
+        },
+        {
+          "word": "snow boots",
+          "tier": "deepcut"
+        },
+        {
+          "word": "thermal underwear",
+          "tier": "krillion"
+        },
+        {
+          "word": "heavy overcoat",
+          "tier": "deepcut"
+        },
+        {
+          "word": "turtleneck",
+          "tier": "rare"
+        },
+        {
+          "word": "fleece jacket",
+          "tier": "rare"
+        },
+        {
+          "word": "beanie",
+          "tier": "rare"
+        },
+        {
+          "word": "ushanka",
+          "tier": "deepcut"
+        },
+        {
+          "word": "snowsuit",
+          "tier": "krillion"
+        }
+      ]
+    },
+    {
+      "id": "summer-clothing",
+      "keywords": [
+        "summer clothing",
+        "summer clothes",
+        "beachwear",
+        "hot weather clothing",
+        "swimwear",
+        "summer outfit"
+      ],
+      "answers": [
+        {
+          "word": "ao dai",
+          "tier": "krillion"
+        },
+        {
+          "word": "ao ba ba",
+          "tier": "krillion"
+        },
+        {
+          "word": "bikini",
+          "tier": "rare"
+        },
+        {
+          "word": "monokini",
+          "tier": "krillion"
+        },
+        {
+          "word": "boardshorts",
+          "tier": "deepcut"
+        },
+        {
+          "word": "tank top",
+          "tier": "rare"
+        },
+        {
+          "word": "crop top",
+          "tier": "rare"
+        },
+        {
+          "word": "sundress",
+          "tier": "deepcut"
+        },
+        {
+          "word": "flip flops",
+          "tier": "rare"
+        },
+        {
+          "word": "straw hat",
+          "tier": "rare"
+        },
+        {
+          "word": "sarong",
+          "tier": "deepcut"
+        }
+      ]
+    },
+    {
+      "id": "military-tanks",
+      "keywords": [
+        "tank",
+        "tanks",
+        "armored vehicle",
+        "panzer",
+        "combat vehicle"
+      ],
+      "excludeKeywords": [
+        "fish",
+        "water",
+        "aquarium",
+        "fuel tank",
+        "gas tank"
+      ],
+      "answers": [
+        {
+          "word": "t 34",
+          "tier": "krillion"
+        },
+        {
+          "word": "t 54",
+          "tier": "krillion"
+        },
+        {
+          "word": "t 72",
+          "tier": "krillion"
+        },
+        {
+          "word": "t 90",
+          "tier": "krillion"
+        },
+        {
+          "word": "panzer iv",
+          "tier": "krillion"
+        },
+        {
+          "word": "panzer 4",
+          "tier": "krillion"
+        },
+        {
+          "word": "tiger 1",
+          "tier": "krillion"
+        },
+        {
+          "word": "tiger 2",
+          "tier": "krillion"
+        },
+        {
+          "word": "m1 abrams",
+          "tier": "deepcut"
+        },
+        {
+          "word": "leopard 2",
+          "tier": "deepcut"
+        },
+        {
+          "word": "challenger 2",
+          "tier": "deepcut"
+        },
+        {
+          "word": "merkava",
+          "tier": "deepcut"
+        }
+      ]
+    },
+    {
+      "id": "nuclear-isotopes",
+      "keywords": [
+        "isotope",
+        "isotopes",
+        "radioactive",
+        "nuclear",
+        "atomic"
+      ],
+      "answers": [
+        {
+          "word": "uranium 235",
+          "tier": "krillion"
+        },
+        {
+          "word": "uranium 238",
+          "tier": "krillion"
+        },
+        {
+          "word": "carbon 14",
+          "tier": "krillion"
+        },
+        {
+          "word": "carbon 12",
+          "tier": "deepcut"
+        },
+        {
+          "word": "helium 3",
+          "tier": "krillion"
+        },
+        {
+          "word": "plutonium 239",
+          "tier": "krillion"
+        },
+        {
+          "word": "iodine 131",
+          "tier": "krillion"
+        },
+        {
+          "word": "cobalt 60",
+          "tier": "krillion"
+        },
+        {
+          "word": "strontium 90",
+          "tier": "krillion"
         }
       ]
     }

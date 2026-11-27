@@ -51,6 +51,7 @@
 
   const promptHarvester = new harvester.PromptHarvester({
     normalize,
+    tricks,
     sendMessage,
     onHarvested: (learnedCount) => {
       autoRunner.statusText = `Harvested +${learnedCount} room answers!`;

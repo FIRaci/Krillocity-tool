@@ -1,6 +1,8 @@
 (function (root) {
   'use strict';
 
+  const ROMAN_NUMERALS = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv', 'xvi', 'xvii', 'xviii', 'xix', 'xx'];
+
   const TRICK_RULES = [
     {
       id: 'vn-noodles-soup',
@@ -70,6 +72,90 @@
       }
     },
     {
+      id: 'tanks-combat-vehicles',
+      match: /\b(tank|tanks|armored vehicle|armoured vehicle|combat vehicle|military vehicle|panzer|tracked vehicle)\b/i,
+      exclude: /\b(fish|water|fuel|gas tank|aquarium|oil tank|tank top|shark tank|oxygen tank|septic tank)\b/i,
+      generate() {
+        const out = [
+          't 34', 't 54', 't 55', 't 62', 't 64', 't 72', 't 80', 't 90', 't 14 armata',
+          'panzer iv', 'panther tank', 'tiger 1', 'tiger 2', 'king tiger',
+          'leopard 1', 'leopard 2', 'm1 abrams', 'm4 sherman', 'm48 patton', 'm60 patton',
+          'challenger 1', 'challenger 2', 'churchill tank', 'centurion tank', 'leclerc', 'merkava'
+        ];
+        for (let i = 1; i <= 8; i++) out.push(`panzer ${i}`);
+        return out;
+      }
+    },
+    {
+      id: 'movie-sequels-franchises',
+      match: /\b(movie|movies|film|films|cinema|franchise|sequel|sequels|hollywood|trilogy)\b/i,
+      exclude: /\b(book|novel|food|animal|plant|sport)\b/i,
+      generate() {
+        const out = [];
+        for (let i = 1; i <= 10; i++) out.push(`saw ${i}`, `fast and furious ${i}`);
+        for (let i = 1; i <= 6; i++) out.push(`rocky ${i}`, `mission impossible ${i}`, `terminator ${i}`);
+        for (let i = 1; i <= 4; i++) out.push(`shrek ${i}`, `toy story ${i}`, `john wick ${i}`, `matrix ${i}`, `alien ${i}`, `mad max ${i}`);
+        for (let i = 1; i <= 3; i++) out.push(`iron man ${i}`, `godfather ${i}`, `spider man ${i}`, `creed ${i}`, `jurassic park ${i}`);
+        return out;
+      }
+    },
+    {
+      id: 'video-games-numbered',
+      match: /\b(video game|video games|game|games|gaming|nintendo|playstation|xbox|arcade|rpg)\b/i,
+      exclude: /\b(board game|board games|card game|card games|olympic|sports|food|animal|paper|drinking game|hunger games|game of thrones)\b/i,
+      generate() {
+        const out = [];
+        for (let i = 1; i <= 16; i++) out.push(`final fantasy ${i}`);
+        for (let i = 1; i <= 5; i++) out.push(`grand theft auto ${i}`, `gta ${i}`, `halo ${i}`, `persona ${i}`);
+        for (let i = 1; i <= 8; i++) out.push(`resident evil ${i}`, `tekken ${i}`);
+        for (let i = 1; i <= 4; i++) out.push(`call of duty ${i}`, `fallout ${i}`, `far cry ${i}`, `diablo ${i}`, `quake ${i}`, `doom ${i}`);
+        return out;
+      }
+    },
+    {
+      id: 'isotopes-nuclear-science',
+      match: /\b(isotope|isotopes|nuclear|radioactive|radioactivity|atom|atomic|fission|radiation)\b/i,
+      exclude: /\b(movie|film|song|music|band)\b/i,
+      generate() {
+        return [
+          'uranium 235', 'uranium 238', 'uranium 233', 'uranium 234',
+          'plutonium 239', 'plutonium 240', 'plutonium 241',
+          'carbon 12', 'carbon 13', 'carbon 14',
+          'hydrogen 1', 'hydrogen 2', 'hydrogen 3', 'deuterium', 'tritium',
+          'helium 3', 'helium 4',
+          'iodine 131', 'cobalt 60', 'cesium 137', 'strontium 90', 'radium 226', 'thorium 232'
+        ];
+      }
+    },
+    {
+      id: 'seasonal-clothing-adaptive',
+      match: /\b(clothing|clothes|garment|wear|outfit|apparel|dress|wardrobe|accessory)\b/i,
+      exclude: /\b(animal|food|car|weapon)\b/i,
+      generate(promptText) {
+        const text = String(promptText ?? '').toLowerCase();
+        const isWinter = /\b(winter|cold|snow|freezing|ice)\b/.test(text);
+        const isSummer = /\b(summer|hot|beach|swim|warm|tropical)\b/.test(text);
+
+        if (isWinter) {
+          return [
+            'parka', 'puffer jacket', 'trench coat', 'balaclava', 'earmuffs', 'mittens',
+            'snow boots', 'wool socks', 'thermal underwear', 'heavy overcoat', 'turtleneck',
+            'fleece jacket', 'beanie', 'gloves', 'scarf', 'snowsuit', 'ski jacket'
+          ];
+        }
+        if (isSummer) {
+          return [
+            'ao dai', 'ao ba ba', 'bikini', 'swimsuit', 'swimwear', 'monokini', 'boardshorts',
+            'tank top', 'crop top', 'halter top', 'sundress', 'flip flops', 'sandals', 'straw hat', 'sarong'
+          ];
+        }
+        return [
+          'ao dai', 'ao ba ba', 'kimono', 'hanbok', 'sari', 'cheongsam', 'kilt', 'dirndl', 'lederhosen',
+          'parka', 'poncho', 'cardigan', 'blazer', 'trench coat', 'fedora', 'beret', 'sombrero'
+        ];
+      }
+    },
+    {
       id: 'one-word-numbered-books',
       match: /\b(book|books|novel|novels|book title)\b/i,
       exclude: /\b(comic book|textbook|cookbook|nursery)\b/i,
@@ -123,9 +209,8 @@
       match: /\b(king|kings|queen|queens|monarch|emperor|pharaoh|pope|popes)\b/i,
       exclude: /\b(chess|card|crab|lion|tiger|butterfly)\b/i,
       generate() {
-        const romans = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii', 'xiii', 'xiv', 'xv', 'xvi'];
         const out = [];
-        for (const r of romans) out.push(`henry ${r}`, `louis ${r}`, `pope john ${r}`, `charles ${r}`);
+        for (const r of ROMAN_NUMERALS.slice(0, 16)) out.push(`henry ${r}`, `louis ${r}`, `pope john ${r}`, `charles ${r}`);
         return out;
       }
     },
@@ -142,6 +227,106 @@
       }
     }
   ];
+
+  /**
+   * Self-Learning: Dynamic Pattern Extrapolator
+   * When any answer with a number/roman series hits or is harvested, extrapolates the whole series!
+   * @param {string} rawWord
+   * @param {number} maxCount
+   * @returns {string[]}
+   */
+  function extrapolatePattern(rawWord, maxCount = 35) {
+    const clean = String(rawWord ?? '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[đĐ]/g, 'd')
+      .replace(/[-_]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .toLowerCase()
+      .trim();
+    if (!clean) return [];
+
+    const out = new Set();
+
+    // 1. Standalone small integer (e.g., '1', '2', '3') -> numbered series
+    if (/^\d{1,2}$/.test(clean)) {
+      const n = parseInt(clean, 10);
+      for (let i = 1; i <= Math.min(80, maxCount + 5); i++) {
+        if (i !== n) out.add(String(i));
+      }
+      return Array.from(out).slice(0, maxCount);
+    }
+
+    // 2. Paper sizes like 'a4 paper' or 'a4' (checked before general numMatch to avoid 'a 1 paper' pollution)
+    const paperMatch = clean.match(/^([abc])\s*(\d{1,2})(\s*paper)?$/i);
+    if (paperMatch) {
+      const family = paperMatch[1].toLowerCase();
+      const currentNum = parseInt(paperMatch[2], 10);
+      const suffix = paperMatch[3] ? ' paper' : '';
+      for (let i = 0; i <= 10; i++) {
+        if (i !== currentNum) out.add(`${family}${i}${suffix}`);
+      }
+      return Array.from(out).slice(0, maxCount);
+    }
+
+    // 3. Roman numeral ending (e.g., 'henry viii', 'louis xiv', 'pope john xxiii', 'rocky iv', 'final fantasy vii')
+    const romanMatch = clean.match(/^([a-z\s]+?)\s+(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii|xiii|xiv|xv|xvi|xvii|xviii|xix|xx)$/i);
+    if (romanMatch) {
+      const prefix = romanMatch[1].trim();
+      const currentRoman = romanMatch[2].toLowerCase();
+      for (const r of ROMAN_NUMERALS) {
+        if (r !== currentRoman) out.add(`${prefix} ${r}`);
+      }
+      return Array.from(out).slice(0, maxCount);
+    }
+
+    // 4. Prefix + Number + Optional Suffix (e.g., 'm1 gun', 'f16 plane', 'saw 2', 'apollo 11', 'mig 21', 'panzer 4', 'my cay cap do 7')
+    const numMatch = clean.match(/^([a-z\s]+?)\s*(\d{1,4})(\s*[a-z\s]*)$/i);
+    if (numMatch) {
+      const prefix = numMatch[1].trim();
+      const num = parseInt(numMatch[2], 10);
+      const rawSuffix = numMatch[3];
+      const suffix = rawSuffix.trim() ? ` ${rawSuffix.trim()}` : '';
+
+      if (prefix === 'apollo') {
+        for (let i = 1; i <= 17; i++) if (i !== num) out.add(`apollo ${i}`);
+      } else if (prefix === 'mig') {
+        for (let i = 1; i <= 35; i++) if (i !== num) out.add(`mig ${i}`);
+      } else if (prefix === 'su') {
+        for (const s of [7, 9, 15, 17, 22, 24, 25, 27, 30, 33, 34, 35, 47, 57]) if (s !== num) out.add(`su ${s}`);
+      } else if (prefix === 'f' && suffix.includes('plane')) {
+        for (let i = 1; i <= 35; i++) if (i !== num) out.add(`f${i} plane`);
+      } else if (prefix === 'm' && suffix.includes('gun')) {
+        for (let i = 1; i <= 30; i++) if (i !== num) out.add(`m${i} gun`);
+      } else if (prefix === 'mp' || (prefix === 'mp' && suffix.includes('gun'))) {
+        for (let i = 1; i <= 20; i++) if (i !== num) out.add(`mp${i}${suffix}`);
+      } else if (prefix === 't' && num >= 34) {
+        for (const t of [34, 54, 55, 62, 64, 72, 80, 90]) if (t !== num) out.add(`t ${t}`);
+      } else if (prefix === 'panzer') {
+        for (let i = 1; i <= 8; i++) if (i !== num) out.add(`panzer ${i}`);
+      } else if (prefix === 'uranium') {
+        for (const u of [238, 235, 234, 233, 232]) if (u !== num) out.add(`uranium ${u}`);
+      } else if (prefix === 'carbon') {
+        for (const c of [12, 13, 14]) if (c !== num) out.add(`carbon ${c}`);
+      } else if (prefix === 'helium') {
+        for (const h of [3, 4]) if (h !== num) out.add(`helium ${h}`);
+      } else if (prefix === 'my cay cap do' || prefix === 'mi cay cap do') {
+        for (let i = 1; i <= 20; i++) if (i !== num) out.add(`${prefix} ${i}`);
+      } else if (num >= 1 && num <= 20) {
+        const maxRange = Math.max(12, num + 6);
+        for (let i = 1; i <= maxRange; i++) {
+          if (i !== num) out.add(`${prefix} ${i}${suffix}`);
+        }
+      } else if (num > 20 && num < 100) {
+        for (let offset = -3; offset <= 5; offset++) {
+          const val = num + offset;
+          if (val > 0 && val !== num) out.add(`${prefix} ${val}${suffix}`);
+        }
+      }
+    }
+
+    return Array.from(out).slice(0, maxCount);
+  }
 
   function generateTrickAnswers(promptText) {
     const text = String(promptText ?? '');
@@ -172,7 +357,7 @@
       .trim();
   }
 
-  const api = { generateTrickAnswers, extractTopicQuery, TRICK_RULES };
+  const api = { generateTrickAnswers, extractTopicQuery, extrapolatePattern, TRICK_RULES, ROMAN_NUMERALS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else { root.KrillTool = root.KrillTool || {}; root.KrillTool.tricks = api; }
 })(typeof globalThis !== 'undefined' ? globalThis : this);
