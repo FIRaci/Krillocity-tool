@@ -12,23 +12,35 @@
     goldRedOnlyFromBank: false
   };
 
-  function getNormalize() {
-    if (typeof module !== 'undefined' && module.exports) return require('../shared/normalize.js');
-    return root.KrillTool.normalize;
+  function getHelpers() {
+    if (typeof module !== 'undefined' && module.exports) {
+      return {
+        normalize: require('../shared/normalize.js'),
+        constraints: require('../shared/constraint-filter.js')
+      };
+    }
+    return {
+      normalize: root.KrillTool.normalize,
+      constraints: root.KrillTool.constraints
+    };
   }
 
-  function createEmptyBank(seedData) {
-    return {
+  function createEmptyBank(seedData, communityData) {
+    const bank = {
       version: 1,
+      seedVersion: seedData?.version || 1,
+      communityVersion: communityData?.version || 0,
       categories: seedData?.categories || [],
       prompts: {},
       customTricks: []
     };
+    if (communityData?.prompts) mergeCommunityPromptMap(bank, communityData.prompts);
+    return bank;
   }
 
   function ensurePromptRecord(bank, promptText) {
-    const { normalizePromptKey } = getNormalize();
-    const pKey = normalizePromptKey(promptText);
+    const { normalize } = getHelpers();
+    const pKey = normalize.normalizePromptKey(promptText);
     if (!pKey) return null;
     bank.prompts = bank.prompts || {};
     if (!bank.prompts[pKey]) {
@@ -54,9 +66,11 @@
   }
 
   function queryBankCandidates(bank, promptText) {
-    const { normalizeAnswer, normalizePromptKey, getTierScore } = getNormalize();
+    const { normalize, constraints } = getHelpers();
+    const { normalizeAnswer, normalizePromptKey, getTierScore } = normalize;
     const pKey = normalizePromptKey(promptText);
     const entry = bank?.prompts?.[pKey];
+    const parsedConstraints = constraints.parsePromptConstraints(promptText);
 
     const rejectedSet = new Set((entry?.rejected || []).map(normalizeAnswer));
     const map = new Map();
@@ -77,6 +91,7 @@
         for (const w of trick.words || []) {
           const norm = normalizeAnswer(w);
           if (!norm || rejectedSet.has(norm) || map.has(norm)) continue;
+          if (!constraints.matchesPromptConstraints(w, parsedConstraints)) continue;
           map.set(norm, { word: w, tier: 'deepcut', source: 'custom', score: 92 });
         }
       }
@@ -92,6 +107,7 @@
       for (const ans of cat.answers || []) {
         const norm = normalizeAnswer(ans.word);
         if (!norm || rejectedSet.has(norm)) continue;
+        if (!constraints.matchesPromptConstraints(ans.word, parsedConstraints)) continue;
         const score = getTierScore(ans.tier) + boost;
         const prev = map.get(norm);
         if (!prev || score > prev.score) {
@@ -104,7 +120,8 @@
   }
 
   function applyVerdictToBank(bank, promptText, verdict) {
-    const { normalizeAnswer, getTierScore } = getNormalize();
+    const { normalize } = getHelpers();
+    const { normalizeAnswer, getTierScore } = normalize;
     if (!verdict?.word) return bank;
     const record = ensurePromptRecord(bank, promptText);
     if (!record) return bank;
@@ -119,11 +136,7 @@
         record.rejected = record.rejected.filter((w) => normalizeAnswer(w) !== norm);
       }
       const idx = record.hits.findIndex((h) => normalizeAnswer(h.word) === norm);
-      const nextItem = {
-        word: verdict.word,
-        tier: verdict.tier || 'rare',
-        points: Number(verdict.points) || 0
-      };
+      const nextItem = { word: verdict.word, tier: verdict.tier || 'rare', points: Number(verdict.points) || 0 };
       if (idx >= 0) {
         if (getTierScore(nextItem.tier) >= getTierScore(record.hits[idx].tier)) record.hits[idx] = nextItem;
       } else {
@@ -134,12 +147,12 @@
       const rejSet = new Set(record.rejected.map(normalizeAnswer));
       if (!rejSet.has(norm)) record.rejected.push(verdict.word);
     }
-
     return bank;
   }
 
   function mergeCommunityHits(bank, items) {
-    const { normalizeAnswer, normalizePromptKey, getTierScore } = getNormalize();
+    const { normalize } = getHelpers();
+    const { normalizeAnswer, normalizePromptKey, getTierScore } = normalize;
     let learnedCount = 0;
     for (const item of items || []) {
       if (!item || typeof item !== 'object' || item.tier === 'miss') continue;
@@ -156,9 +169,22 @@
     return learnedCount;
   }
 
+  function mergeCommunityPromptMap(bank, promptMap) {
+    for (const entry of Object.values(promptMap || {})) {
+      if (!entry?.prompt) continue;
+      ensurePromptRecord(bank, entry.prompt);
+      mergeCommunityHits(bank, (entry.hits || []).map((h) => ({ ...h, promptText: entry.prompt })));
+      for (const rej of entry.rejected || []) {
+        applyVerdictToBank(bank, entry.prompt, { word: rej, accepted: false, rejectPermanent: true });
+      }
+    }
+    return bank;
+  }
+
   const api = {
     STORAGE_KEY_BANK, STORAGE_KEY_SETTINGS, DEFAULT_SETTINGS,
-    createEmptyBank, registerPromptsInBank, queryBankCandidates, applyVerdictToBank, mergeCommunityHits
+    createEmptyBank, registerPromptsInBank, queryBankCandidates,
+    applyVerdictToBank, mergeCommunityHits, mergeCommunityPromptMap
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

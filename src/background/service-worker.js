@@ -1,23 +1,31 @@
 /* global importScripts, chrome */
-importScripts('../shared/normalize.js', 'wiki-lookup.js', 'bank-storage.js');
+importScripts('../shared/normalize.js', '../shared/constraint-filter.js', 'wiki-lookup.js', 'bank-storage.js');
 
 const { bankStorage, wiki } = globalThis.KrillTool;
 let cachedSeed = null;
+let cachedCommunity = null;
 let cachedBank = null;
 let bankInitPromise = null;
 let writeQueue = Promise.resolve();
 let settingsQueue = Promise.resolve();
 
-async function loadSeedData() {
-  if (cachedSeed) return cachedSeed;
+async function loadJsonAsset(relPath, fallback) {
   try {
-    const url = chrome.runtime.getURL('src/data/seed-bank.json');
-    const res = await fetch(url);
-    cachedSeed = await res.json();
+    const res = await fetch(chrome.runtime.getURL(relPath));
+    return await res.json();
   } catch {
-    cachedSeed = { version: 1, categories: [] };
+    return fallback;
   }
+}
+
+async function loadSeedData() {
+  if (!cachedSeed) cachedSeed = await loadJsonAsset('src/data/seed-bank.json', { version: 1, categories: [] });
   return cachedSeed;
+}
+
+async function loadCommunityData() {
+  if (!cachedCommunity) cachedCommunity = await loadJsonAsset('src/data/community-prompts.json', { version: 0, prompts: {} });
+  return cachedCommunity;
 }
 
 async function getBank() {
@@ -25,20 +33,31 @@ async function getBank() {
   if (bankInitPromise) return bankInitPromise;
 
   bankInitPromise = (async () => {
-    const [data, seed] = await Promise.all([
+    const [data, seed, community] = await Promise.all([
       chrome.storage.local.get(bankStorage.STORAGE_KEY_BANK),
-      loadSeedData()
+      loadSeedData(),
+      loadCommunityData()
     ]);
     let bank = data[bankStorage.STORAGE_KEY_BANK];
+    let dirty = false;
+
     if (!bank || !Array.isArray(bank.categories)) {
-      bank = bankStorage.createEmptyBank(seed);
-      await chrome.storage.local.set({ [bankStorage.STORAGE_KEY_BANK]: bank });
-    } else if (seed?.categories?.length && bank.seedVersion !== seed.version) {
-      // Refresh built-in seed categories on version bump while preserving learned prompts & customTricks
-      bank.categories = seed.categories;
-      bank.seedVersion = seed.version;
-      await chrome.storage.local.set({ [bankStorage.STORAGE_KEY_BANK]: bank });
+      bank = bankStorage.createEmptyBank(seed, community);
+      dirty = true;
+    } else {
+      if (seed?.categories?.length && bank.seedVersion !== seed.version) {
+        bank.categories = seed.categories;
+        bank.seedVersion = seed.version;
+        dirty = true;
+      }
+      if (community?.version && bank.communityVersion !== community.version) {
+        bankStorage.mergeCommunityPromptMap(bank, community.prompts);
+        bank.communityVersion = community.version;
+        dirty = true;
+      }
     }
+
+    if (dirty) await chrome.storage.local.set({ [bankStorage.STORAGE_KEY_BANK]: bank });
     cachedBank = bank;
     return cachedBank;
   })();
@@ -153,6 +172,8 @@ async function handleMessage(msg) {
       if (!imported || typeof imported !== 'object') return { ok: false, error: 'Invalid JSON bank' };
       const bank = await withBankWrite((current) => ({
         version: 1,
+        seedVersion: current.seedVersion,
+        communityVersion: current.communityVersion,
         categories: Array.isArray(imported.categories) && imported.categories.length
           ? imported.categories : current.categories,
         prompts: msg.overwrite ? (imported.prompts || {}) : { ...current.prompts, ...(imported.prompts || {}) },
@@ -163,8 +184,8 @@ async function handleMessage(msg) {
       return { ok: true, bank };
     }
     case 'BANK_RESET': {
-      const seed = await loadSeedData();
-      const bank = await withBankWrite(() => bankStorage.createEmptyBank(seed));
+      const [seed, community] = await Promise.all([loadSeedData(), loadCommunityData()]);
+      const bank = await withBankWrite(() => bankStorage.createEmptyBank(seed, community));
       return { ok: true, bank };
     }
     case 'SETTINGS_SET': {

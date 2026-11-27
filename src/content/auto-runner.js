@@ -4,11 +4,12 @@
   const CIRCUIT_MISS_LIMIT = 5;
 
   /**
-   * Manages candidate queue, adaptive pacing, source circuit-breaking, and verdict learning.
+   * Manages candidate queue, adaptive pacing, constraint filtering, source circuit-breaking, and verdict learning.
    */
   class AutoRunner {
-    constructor({ normalize, tricks, dom, sendMessage, fallbackCandidates, onStateChange }) {
+    constructor({ normalize, constraints, tricks, dom, sendMessage, fallbackCandidates, onStateChange }) {
       this.normalize = normalize;
+      this.constraints = constraints || null;
       this.tricks = tricks;
       this.dom = dom;
       this.sendMessage = sendMessage;
@@ -25,6 +26,7 @@
 
       this.currentPrompt = '';
       this.promptKey = '';
+      this.activeConstraints = null;
       this.queue = [];
       this.triedNorms = new Set();
       this.sentSourceByNorm = new Map();
@@ -70,6 +72,7 @@
       this.stopTimer();
       this.currentPrompt = '';
       this.promptKey = '';
+      this.activeConstraints = null;
       this.queue = [];
       this.statusText = 'Waiting for next round...';
       this.emitState();
@@ -82,7 +85,9 @@
 
       this.stopTimer();
       Object.assign(this, {
-        currentPrompt: clean, promptKey: key, queue: [], triedNorms: new Set(),
+        currentPrompt: clean, promptKey: key,
+        activeConstraints: this.constraints ? this.constraints.parsePromptConstraints(clean) : null,
+        queue: [], triedNorms: new Set(),
         sentSourceByNorm: new Map(), sourceMissStreak: new Map(), blockedSources: new Set(),
         countedCount: 0, highTierCount: 0, shut: false,
         currentDelayMs: this.baseDelayMs, recentHits: [], statusText: 'Loading candidates...'
@@ -144,6 +149,9 @@
         const word = typeof item === 'string' ? item : item?.word;
         const source = item?.source || 'bank';
         if (this.blockedSources.has(source)) continue;
+        if (source !== 'learned' && source !== 'suggest' && source !== 'manual' && this.constraints && this.activeConstraints) {
+          if (!this.constraints.matchesPromptConstraints(word, this.activeConstraints)) continue;
+        }
         const norm = this.normalize.normalizeAnswer(word);
         if (!norm || this.triedNorms.has(norm)) continue;
         const score = Number(item?.score) || this.normalize.getTierScore(item?.tier || 'unknown');

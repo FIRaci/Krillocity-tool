@@ -5,10 +5,10 @@
     {
       id: 'vn-noodles-soup',
       match: /\b(noodle|noodles|pho|ramen|soup|soups|broth|dish|dishes|food|foods|meal|meals|spicy|asian|vietnam|vietnamese|street food|pasta|bowl|breakfast|lunch|dinner|rice|snack)\b/i,
-      exclude: /\b(dog|cat|pet|animal|fast food chain|restaurant|brand)\b/i,
+      exclude: /\b(dog|cat|pet|animal|fast food chain|restaurant|brand|canned|preserved|dye)\b/i,
       generate() {
         const out = [
-          'pho ga', 'pho bo', 'pho tai', 'pho nam', 'pho gau', 'pho dac biet', 'pho cuon', 'pho xao', 'pho chua', 'pho kho gia lai',
+          'pho ga', 'pho bo', 'pho tai', 'pho nam', 'pho gau', 'pho tai chin', 'pho dac biet', 'pho cuon', 'pho xao', 'pho chua', 'pho kho gia lai',
           'bun bo hue', 'bun rieu', 'bun rieu cua', 'bun cha', 'bun dau mam tom', 'bun thit nuong', 'bun thang', 'bun oc', 'bun ca', 'bun mam',
           'hu tieu', 'hu tieu nam vang', 'hu tieu my tho', 'mi quang', 'cao lau', 'banh canh', 'banh canh cua', 'banh da cua',
           'com tam', 'com tam suon bi cha', 'com ga hoi an', 'com rang dua bo', 'com chien duong chau', 'com nieu', 'com hen', 'com lam',
@@ -23,36 +23,71 @@
       }
     },
     {
+      id: 'iso-paper-sizes',
+      match: /\b(paper|papers|sheet|sheets|stationery|stationary|origami|office supply|rectangle|foldable)\b/i,
+      exclude: /\b(newspaper|money|currency)\b/i,
+      generate() {
+        const out = ['vellum', 'papyrus', 'parchment', 'washi', 'kozo', 'lokta', 'mulberry paper', 'rice paper', 'newsprint', 'kraft paper', 'bristol board', 'cardstock', 'carbon paper', 'litmus paper', 'blotting paper', 'tracing paper', 'onion skin', 'bond paper', 'manila paper', 'foolscap', 'quarto', 'folio', 'octavo', 'letter paper', 'legal paper', 'tabloid paper'];
+        for (let i = 0; i <= 10; i++) out.push(`a${i} paper`, `b${i} paper`, `c${i} paper`, `a${i}`, `b${i}`, `c${i}`);
+        for (let i = 0; i <= 4; i++) out.push(`ra${i}`, `sra${i}`);
+        for (const l of ['a', 'b', 'c', 'd', 'e']) out.push(`arch ${l}`, `ansi ${l}`);
+        return out;
+      }
+    },
+    {
       id: 'holdable-weapons-tools',
-      match: /(\b(you can hold|in your hand|in one hand|carry in|pocket|weapon|weapons|gun|guns|rifle|rifles|firearm|pistol|shoot|military|sword|blade|tool|tools)\b|\b(hold|carry)\b.*\b(object|item|thing)\b)/i,
-      exclude: /\b(fall|autumn|winter|spring|summer|happen|happens|season|event|feeling|emotion|color|food|animal)\b/i,
+      match: /(\b(you can hold|in your hand|in one hand|carry in|pocket|weapon|weapons|gun|guns|rifle|rifles|firearm|firearms|pistol|shoot|military|sword|blade|tool|tools)\b|\b(hold|carry)\b.*\b(object|item|thing)\b)/i,
+      exclude: /\b(fall|autumn|winter|spring|summer|happen|happens|season|event|feeling|emotion|color|food|animal|sports field)\b/i,
       generate() {
         const out = [
-          'm1 gun', 'm2 gun', 'm3 gun', 'm4 gun', 'm5 gun',
           'm1 garand', 'm1 carbine', 'm2 browning', 'm3 grease gun', 'm4 carbine',
           'm14 rifle', 'm16 rifle', 'm249 saw', 'm60 machine gun',
-          'ak 47', 'ak 74', 'rpg 7', 'type 56', 'steyr aug', 'fn p90', 'hk mp5',
+          'ak 47', 'ak 74', 'ak 12', 'ar 15', 'rpg 7', 'type 56', 'steyr aug', 'fn p90', 'hk mp5', 'mp7', 'mp9', 'mp40',
           'astrolabe', 'sextant', 'theodolite', 'plumb bob', 'caliper', 'spudger'
         ];
-        for (let i = 6; i <= 20; i++) out.push(`m${i} gun`);
+        for (let i = 1; i <= 30; i++) out.push(`m${i} gun`);
+        for (let i = 1; i <= 20; i++) out.push(`mp${i} gun`, `mp${i}`);
+        for (let i = 101; i <= 105; i++) out.push(`ak ${i}`);
         return out;
       }
     },
     {
       id: 'aircraft-spacecraft',
-      match: /\b(aircraft|plane|planes|airplane|aeroplane|jet|fighter|aviation|spacecraft|rocket|rockets|spaceship|apollo|aviation|airline)\b/i,
-      exclude: /\b(airport|airline|bird|insect|butterfly|bug|bee)\b/i,
+      match: /\b(aircraft|plane|planes|airplane|aeroplane|jet|fighter|aviation|spacecraft|rocket|rockets|spaceship|apollo)\b/i,
+      exclude: /\b(airline|airlines|airport|bird|insect|butterfly|bug|bee)\b/i,
       generate() {
         const out = [
-          'f1 plane', 'f2 plane', 'f3 plane', 'f4 phantom', 'f5 tiger',
-          'f14 tomcat', 'f15 eagle', 'f16 fighting falcon', 'f18 hornet', 'f22 raptor', 'f35 lightning',
-          'sr71 blackbird', 'b2 spirit', 'mig 21', 'mig 29', 'su 27', 'su 57',
+          'f4 phantom', 'f5 tiger', 'f14 tomcat', 'f15 eagle', 'f16 fighting falcon', 'f18 hornet', 'f22 raptor', 'f35 lightning',
+          'sr71 blackbird', 'b2 spirit', 'b1 lancer', 'b52 stratofortress', 'b17 flying fortress', 'b29 superfortress',
           'antonov an 225', 'dassault rafale', 'saab gripen', 'eurofighter typhoon',
           'voyager 1', 'voyager 2', 'cassini', 'new horizons', 'sputnik 1', 'vostok 1', 'soyuz 1'
         ];
+        for (let i = 1; i <= 35; i++) out.push(`f${i} plane`, `mig ${i}`);
+        for (const n of [7, 9, 15, 17, 22, 24, 25, 27, 30, 33, 34, 35, 47, 57]) out.push(`su ${n}`);
         for (let i = 1; i <= 17; i++) out.push(`apollo ${i}`);
-        for (let i = 6; i <= 25; i++) out.push(`f${i} plane`);
         for (let i = 3; i <= 12; i++) out.push(`gemini ${i}`);
+        return out;
+      }
+    },
+    {
+      id: 'one-word-numbered-books',
+      match: /\b(book|books|novel|novels|book title)\b/i,
+      exclude: /\b(comic book|textbook|cookbook|nursery)\b/i,
+      generate() {
+        const out = ['1984', '2001', '2666', '1q84'];
+        for (let i = 1; i <= 80; i++) out.push(String(i));
+        out.push(
+          'dune', 'emma', 'it', 'carrie', 'misery', 'beloved', 'atonement', 'dracula', 'frankenstein',
+          'odyssey', 'iliad', 'beowulf', 'hamlet', 'macbeth', 'othello', 'inferno', 'ulysses', 'lolita',
+          'foundation', 'neuromancer', 'hyperion', 'annihilation', 'exhalation', 'stardust', 'coraline',
+          'matilda', 'holes', 'hatchet', 'circe', 'shogun', 'siddhartha', 'steppenwolf', 'demian',
+          'metamorphosis', 'nausea', 'rebecca', 'middlemarch', 'persuasion', 'moby', 'walden',
+          'fahrenheit', 'martian', 'recursion', 'wool', 'mistborn', 'elantris', 'warbreaker', 'eragon',
+          'twilight', 'divergent', 'insurgent', 'allegiant', 'cinder', 'pachinko', 'educated',
+          'becoming', 'sapiens', 'outliers', 'blink', 'atomic', 'grit', 'mindset', 'flow',
+          'meditations', 'leviathan', 'utopia', 'candide', 'faust', 'idiot', 'demons', 'dubliners',
+          'solaris', 'witcher', 'hobbit', 'silmarillion', 'verity', 'speak', 'twisted', 'klara'
+        );
         return out;
       }
     },
@@ -128,10 +163,12 @@
 
   function extractTopicQuery(promptText) {
     return String(promptText ?? '')
-      .replace(/^\s*(?:name|list|give|say|think of)\s+(?:an|a|the|any|some|one|example of)?\s*(?:an|a|the|any|one)?\s*/i, '')
+      .replace(/^\s*(?:what(?:'s| is)|which|name|list|give|say|think of)\s+(?:an|a|the|any|some|one)?\s*/i, '')
       .replace(/\b(?:example of|thing that happens in|something that|someone who|you can|that can|that is|that are|that is famous for|famous for|found in|made of|used for|from the)\b/gi, ' ')
       .replace(/[?!.:,;()[\]"']/g, ' ')
       .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/^(?:an|a|the|any|one)\s+/i, '')
       .trim();
   }
 

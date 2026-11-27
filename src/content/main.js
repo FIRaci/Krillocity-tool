@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
 
-  const { normalize, tricks, dom, harvester, runner, overlay } = root.KrillTool;
+  const { normalize, constraints, tricks, dom, harvester, runner, overlay } = root.KrillTool;
 
   function sendMessage(msg) {
     return new Promise((resolve) => {
@@ -44,7 +44,7 @@
   let lastActivePrompt = '';
 
   const autoRunner = new runner.AutoRunner({
-    normalize, tricks, dom, sendMessage,
+    normalize, constraints, tricks, dom, sendMessage,
     fallbackCandidates: loadLocalFallbackCandidates,
     onStateChange: (state) => hud?.update(state)
   });

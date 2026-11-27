@@ -24,7 +24,8 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "src/data/seed-bank.json"
+        "src/data/seed-bank.json",
+        "src/data/community-prompts.json"
       ],
       "matches": [
         "https://playdaily.org/*"
@@ -56,6 +57,7 @@
       ],
       "js": [
         "src/shared/normalize.js",
+        "src/shared/constraint-filter.js",
         "src/content/trick-generators.js",
         "src/content/dom-bridge.js",
         "src/content/prompt-harvester.js",

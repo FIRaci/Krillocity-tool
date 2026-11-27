@@ -6,11 +6,13 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const normalize = require('../src/shared/normalize.js');
+const constraints = require('../src/shared/constraint-filter.js');
 const tricks = require('../src/content/trick-generators.js');
 const bankStorage = require('../src/background/bank-storage.js');
 const { AutoRunner } = require('../src/content/auto-runner.js');
 
 const seedData = JSON.parse(fs.readFileSync(path.resolve('src/data/seed-bank.json'), 'utf8'));
+const communityData = JSON.parse(fs.readFileSync(path.resolve('src/data/community-prompts.json'), 'utf8'));
 
 test('normalizeAnswer & normalizePromptKey strip Vietnamese accents including d-stroke', () => {
   assert.equal(normalize.normalizeAnswer('Phở Gà'), 'pho ga');
@@ -302,4 +304,48 @@ test('page-hook passes non-game fetch straight through without creating unhandle
   await new Promise((r) => setTimeout(r, 20));
   await assert.rejects(returned, { name: 'TypeError', message: 'Failed to fetch' });
   assert.equal(posted.length, 0);
+});
+
+test('v3 tricks & constraint filter: ISO papers, MiGs, MP guns, one-word/numbered books, colors -y, fruit A, and community bank', () => {
+  const papers = tricks.generateTrickAnswers('Name one type of paper').map((x) => x.word);
+  assert.ok(papers.includes('a0 paper'));
+  assert.ok(papers.includes('a10 paper'));
+  assert.ok(papers.includes('b10 paper'));
+  assert.ok(papers.includes('c10 paper'));
+
+  const jets = tricks.generateTrickAnswers('Name a military aircraft').map((x) => x.word);
+  assert.ok(jets.includes('mig 21'));
+  assert.ok(jets.includes('mig 29'));
+
+  const guns = tricks.generateTrickAnswers('Name any one type of gun').map((x) => x.word);
+  assert.ok(guns.includes('m30 gun'));
+  assert.ok(guns.includes('mp5 gun'));
+
+  const books = tricks.generateTrickAnswers('Name a one-word book title').map((x) => x.word);
+  assert.ok(books.includes('1'));
+  assert.ok(books.includes('8'));
+  assert.ok(books.includes('dune'));
+
+  assert.equal(tricks.extractTopicQuery("What's an example of a curry?"), 'curry');
+
+  const bank = bankStorage.createEmptyBank(seedData, communityData);
+  assert.ok(Object.keys(bank.prompts).length >= 95);
+
+  const colorY = bankStorage.queryBankCandidates(bank, 'Name any color that ends in -y').map((c) => c.word);
+  assert.ok(colorY.includes('ivory'));
+  assert.ok(colorY.includes('burgundy'));
+  assert.ok(!colorY.includes('cerulean'));
+
+  const fruitA = bankStorage.queryBankCandidates(bank, 'Name one fruit starting with A').map((c) => c.word);
+  assert.ok(fruitA.includes('acerola'));
+  assert.ok(fruitA.includes('ackee'));
+  assert.ok(!fruitA.includes('rambutan'));
+
+  const curries = bankStorage.queryBankCandidates(bank, "What's an example of a curry?").map((c) => c.word);
+  assert.ok(curries.includes('vindaloo'));
+  assert.ok(curries.includes('ca ri ga'));
+
+  const cOneWord = constraints.parsePromptConstraints('Name a one-word book title');
+  assert.equal(constraints.matchesPromptConstraints('1984', cOneWord), true);
+  assert.equal(constraints.matchesPromptConstraints('two words', cOneWord), false);
 });
