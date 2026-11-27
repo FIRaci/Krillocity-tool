@@ -348,4 +348,19 @@ test('v3 tricks & constraint filter: ISO papers, MiGs, MP guns, one-word/numbere
   const cOneWord = constraints.parsePromptConstraints('Name a one-word book title');
   assert.equal(constraints.matchesPromptConstraints('1984', cOneWord), true);
   assert.equal(constraints.matchesPromptConstraints('two words', cOneWord), false);
+
+  const cConsonant = constraints.parsePromptConstraints('Name any one country ending in a consonant');
+  assert.equal(constraints.matchesPromptConstraints('vietnam', cConsonant), true);
+  assert.equal(constraints.matchesPromptConstraints('india', cConsonant), false);
+
+  const cFive = constraints.parsePromptConstraints("What's an example of a country whose name has 5 letters?");
+  assert.equal(constraints.matchesPromptConstraints('ghana', cFive), true);
+  assert.equal(constraints.matchesPromptConstraints('vietnam', cFive), false);
+
+  const bubble = bankStorage.queryBankCandidates(bank, "What's something people protect with bubble wrap?").map((c) => c.word);
+  assert.ok(bubble.includes('porcelain'));
+
+  const emoS = bankStorage.queryBankCandidates(bank, 'Name an example of an emotion that begins with S').map((c) => c.word);
+  assert.ok(emoS.includes('schadenfreude'));
+  assert.ok(!emoS.includes('nostalgia'));
 });

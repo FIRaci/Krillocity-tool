@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "description": "Expanded curated seed bank with full Vietnamese cuisine, airlines, subway cities, conditional countries, seasons, and obscure global answers.",
   "categories": [
     {
@@ -624,6 +624,154 @@
         },
         {
           "word": "azul",
+          "tier": "deepcut"
+        },
+        {
+          "word": "air asia",
+          "tier": "deepcut"
+        },
+        {
+          "word": "nok air",
+          "tier": "deepcut"
+        },
+        {
+          "word": "thai lion air",
+          "tier": "deepcut"
+        },
+        {
+          "word": "batik air",
+          "tier": "deepcut"
+        },
+        {
+          "word": "lion air",
+          "tier": "deepcut"
+        },
+        {
+          "word": "citilink",
+          "tier": "deepcut"
+        },
+        {
+          "word": "pelita air",
+          "tier": "deepcut"
+        },
+        {
+          "word": "skymark",
+          "tier": "deepcut"
+        },
+        {
+          "word": "air do",
+          "tier": "deepcut"
+        },
+        {
+          "word": "solaseed air",
+          "tier": "deepcut"
+        },
+        {
+          "word": "starflyer",
+          "tier": "deepcut"
+        },
+        {
+          "word": "jin air",
+          "tier": "deepcut"
+        },
+        {
+          "word": "tway air",
+          "tier": "deepcut"
+        },
+        {
+          "word": "jeju air",
+          "tier": "deepcut"
+        },
+        {
+          "word": "air busan",
+          "tier": "deepcut"
+        },
+        {
+          "word": "air seoul",
+          "tier": "deepcut"
+        },
+        {
+          "word": "tigerair taiwan",
+          "tier": "deepcut"
+        },
+        {
+          "word": "juneyao air",
+          "tier": "deepcut"
+        },
+        {
+          "word": "spring airlines",
+          "tier": "deepcut"
+        },
+        {
+          "word": "xiamenair",
+          "tier": "deepcut"
+        },
+        {
+          "word": "sichuan airlines",
+          "tier": "deepcut"
+        },
+        {
+          "word": "hainan airlines",
+          "tier": "deepcut"
+        },
+        {
+          "word": "shenzhen airlines",
+          "tier": "deepcut"
+        },
+        {
+          "word": "cathay pacific",
+          "tier": "deepcut"
+        },
+        {
+          "word": "hong kong airlines",
+          "tier": "deepcut"
+        },
+        {
+          "word": "vistara",
+          "tier": "deepcut"
+        },
+        {
+          "word": "indigo",
+          "tier": "deepcut"
+        },
+        {
+          "word": "spicejet",
+          "tier": "deepcut"
+        },
+        {
+          "word": "akasa air",
+          "tier": "deepcut"
+        },
+        {
+          "word": "srilankan airlines",
+          "tier": "deepcut"
+        },
+        {
+          "word": "biman bangladesh",
+          "tier": "deepcut"
+        },
+        {
+          "word": "nepal airlines",
+          "tier": "deepcut"
+        },
+        {
+          "word": "malaysia airlines",
+          "tier": "deepcut"
+        },
+        {
+          "word": "philippine airlines",
+          "tier": "deepcut"
+        },
+        {
+          "word": "korean air",
+          "tier": "deepcut"
+        },
+        {
+          "word": "ana",
+          "tier": "deepcut"
+        },
+        {
+          "word": "jal",
           "tier": "deepcut"
         }
       ]
@@ -1840,6 +1988,122 @@
         },
         {
           "word": "bolivia",
+          "tier": "rare"
+        },
+        {
+          "word": "chile",
+          "tier": "rare"
+        },
+        {
+          "word": "china",
+          "tier": "rare"
+        },
+        {
+          "word": "congo",
+          "tier": "rare"
+        },
+        {
+          "word": "egypt",
+          "tier": "rare"
+        },
+        {
+          "word": "ghana",
+          "tier": "rare"
+        },
+        {
+          "word": "haiti",
+          "tier": "rare"
+        },
+        {
+          "word": "india",
+          "tier": "rare"
+        },
+        {
+          "word": "italy",
+          "tier": "rare"
+        },
+        {
+          "word": "japan",
+          "tier": "rare"
+        },
+        {
+          "word": "kenya",
+          "tier": "rare"
+        },
+        {
+          "word": "libya",
+          "tier": "rare"
+        },
+        {
+          "word": "malta",
+          "tier": "rare"
+        },
+        {
+          "word": "nepal",
+          "tier": "rare"
+        },
+        {
+          "word": "niger",
+          "tier": "rare"
+        },
+        {
+          "word": "qatar",
+          "tier": "rare"
+        },
+        {
+          "word": "samoa",
+          "tier": "rare"
+        },
+        {
+          "word": "spain",
+          "tier": "rare"
+        },
+        {
+          "word": "sudan",
+          "tier": "rare"
+        },
+        {
+          "word": "syria",
+          "tier": "rare"
+        },
+        {
+          "word": "tonga",
+          "tier": "rare"
+        },
+        {
+          "word": "yemen",
+          "tier": "rare"
+        },
+        {
+          "word": "chad",
+          "tier": "rare"
+        },
+        {
+          "word": "oman",
+          "tier": "rare"
+        },
+        {
+          "word": "iran",
+          "tier": "rare"
+        },
+        {
+          "word": "iraq",
+          "tier": "rare"
+        },
+        {
+          "word": "fiji",
+          "tier": "rare"
+        },
+        {
+          "word": "peru",
+          "tier": "rare"
+        },
+        {
+          "word": "cuba",
+          "tier": "rare"
+        },
+        {
+          "word": "mali",
           "tier": "rare"
         }
       ]
@@ -7928,6 +8192,1417 @@
         },
         {
           "word": "gamma ray",
+          "tier": "deepcut"
+        }
+      ]
+    },
+    {
+      "id": "bubble-wrap-fragile",
+      "keywords": [
+        "bubble wrap",
+        "fragile",
+        "breakable"
+      ],
+      "priorityBoost": 30,
+      "answers": [
+        {
+          "word": "porcelain",
+          "tier": "deepcut"
+        },
+        {
+          "word": "stained glass",
+          "tier": "deepcut"
+        },
+        {
+          "word": "ceramics",
+          "tier": "deepcut"
+        },
+        {
+          "word": "crystal",
+          "tier": "deepcut"
+        },
+        {
+          "word": "chandelier",
+          "tier": "deepcut"
+        },
+        {
+          "word": "barometer",
+          "tier": "deepcut"
+        },
+        {
+          "word": "hydrometer",
+          "tier": "deepcut"
+        },
+        {
+          "word": "hourglass",
+          "tier": "deepcut"
+        },
+        {
+          "word": "snow globe",
+          "tier": "deepcut"
+        },
+        {
+          "word": "vinyl record",
+          "tier": "deepcut"
+        },
+        {
+          "word": "camera lens",
+          "tier": "deepcut"
+        },
+        {
+          "word": "telescope mirror",
+          "tier": "deepcut"
+        },
+        {
+          "word": "microscope slide",
+          "tier": "deepcut"
+        },
+        {
+          "word": "antique vase",
+          "tier": "deepcut"
+        },
+        {
+          "word": "ornament",
+          "tier": "deepcut"
+        },
+        {
+          "word": "perfume bottle",
+          "tier": "deepcut"
+        },
+        {
+          "word": "decanter",
+          "tier": "deepcut"
+        },
+        {
+          "word": "wine glass",
+          "tier": "deepcut"
+        },
+        {
+          "word": "champagne flute",
+          "tier": "deepcut"
+        },
+        {
+          "word": "teapot",
+          "tier": "deepcut"
+        },
+        {
+          "word": "figurine",
+          "tier": "deepcut"
+        },
+        {
+          "word": "mirror",
+          "tier": "deepcut"
+        },
+        {
+          "word": "picture frame",
+          "tier": "deepcut"
+        },
+        {
+          "word": "laptop",
+          "tier": "deepcut"
+        },
+        {
+          "word": "monitor",
+          "tier": "deepcut"
+        },
+        {
+          "word": "turntable",
+          "tier": "deepcut"
+        },
+        {
+          "word": "synthesizer",
+          "tier": "deepcut"
+        },
+        {
+          "word": "wristwatch",
+          "tier": "deepcut"
+        },
+        {
+          "word": "heirloom",
+          "tier": "deepcut"
+        },
+        {
+          "word": "terracotta",
+          "tier": "deepcut"
+        },
+        {
+          "word": "china",
+          "tier": "deepcut"
+        },
+        {
+          "word": "glassware",
+          "tier": "deepcut"
+        },
+        {
+          "word": "mug",
+          "tier": "deepcut"
+        },
+        {
+          "word": "plate",
+          "tier": "deepcut"
+        },
+        {
+          "word": "bowl",
+          "tier": "deepcut"
+        }
+      ]
+    },
+    {
+      "id": "emotions",
+      "keywords": [
+        "emotion",
+        "emotions",
+        "feeling",
+        "feelings"
+      ],
+      "priorityBoost": 28,
+      "answers": [
+        {
+          "word": "schadenfreude",
+          "tier": "deepcut"
+        },
+        {
+          "word": "serenity",
+          "tier": "deepcut"
+        },
+        {
+          "word": "solitude",
+          "tier": "deepcut"
+        },
+        {
+          "word": "sorrow",
+          "tier": "deepcut"
+        },
+        {
+          "word": "sympathy",
+          "tier": "deepcut"
+        },
+        {
+          "word": "suspicion",
+          "tier": "deepcut"
+        },
+        {
+          "word": "spite",
+          "tier": "deepcut"
+        },
+        {
+          "word": "sulkiness",
+          "tier": "deepcut"
+        },
+        {
+          "word": "sheepishness",
+          "tier": "deepcut"
+        },
+        {
+          "word": "smugness",
+          "tier": "deepcut"
+        },
+        {
+          "word": "skepticism",
+          "tier": "deepcut"
+        },
+        {
+          "word": "sentimentality",
+          "tier": "deepcut"
+        },
+        {
+          "word": "satisfaction",
+          "tier": "deepcut"
+        },
+        {
+          "word": "shame",
+          "tier": "deepcut"
+        },
+        {
+          "word": "shock",
+          "tier": "deepcut"
+        },
+        {
+          "word": "sadness",
+          "tier": "deepcut"
+        },
+        {
+          "word": "surprise",
+          "tier": "deepcut"
+        },
+        {
+          "word": "stress",
+          "tier": "deepcut"
+        },
+        {
+          "word": "nostalgia",
+          "tier": "deepcut"
+        },
+        {
+          "word": "melancholy",
+          "tier": "deepcut"
+        },
+        {
+          "word": "euphoria",
+          "tier": "deepcut"
+        },
+        {
+          "word": "ennui",
+          "tier": "deepcut"
+        },
+        {
+          "word": "apathy",
+          "tier": "deepcut"
+        },
+        {
+          "word": "anxiety",
+          "tier": "deepcut"
+        },
+        {
+          "word": "anguish",
+          "tier": "deepcut"
+        },
+        {
+          "word": "remorse",
+          "tier": "deepcut"
+        },
+        {
+          "word": "envy",
+          "tier": "deepcut"
+        },
+        {
+          "word": "jealousy",
+          "tier": "deepcut"
+        },
+        {
+          "word": "elation",
+          "tier": "deepcut"
+        },
+        {
+          "word": "ecstasy",
+          "tier": "deepcut"
+        },
+        {
+          "word": "trepidation",
+          "tier": "deepcut"
+        },
+        {
+          "word": "dread",
+          "tier": "deepcut"
+        },
+        {
+          "word": "awe",
+          "tier": "deepcut"
+        },
+        {
+          "word": "wonder",
+          "tier": "deepcut"
+        },
+        {
+          "word": "gratitude",
+          "tier": "deepcut"
+        },
+        {
+          "word": "compassion",
+          "tier": "deepcut"
+        }
+      ]
+    },
+    {
+      "id": "valleys",
+      "keywords": [
+        "valley",
+        "valleys"
+      ],
+      "priorityBoost": 30,
+      "answers": [
+        {
+          "word": "fergana valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "hunza valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "swat valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "panjshir valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "barossa valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "bekaa valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "waikato",
+          "tier": "deepcut"
+        },
+        {
+          "word": "lauterbrunnen",
+          "tier": "deepcut"
+        },
+        {
+          "word": "engadin",
+          "tier": "deepcut"
+        },
+        {
+          "word": "aosta valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "napa valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "sonoma valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "salinas valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "willamette valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "shenandoah valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "hudson valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "death valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "monument valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "yosemite valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "silicon valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "great rift valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "loire valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "rhine valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "po valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "indus valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "kathmandu valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "okanagan valley",
+          "tier": "deepcut"
+        },
+        {
+          "word": "kashmir valley",
+          "tier": "deepcut"
+        }
+      ]
+    },
+    {
+      "id": "ologies",
+      "keywords": [
+        "ology",
+        "ologies"
+      ],
+      "priorityBoost": 30,
+      "answers": [
+        {
+          "word": "bryology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "palynology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "malacology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "speleology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "limnology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "pedology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "petrology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "horology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "vexillology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "campanology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "deltiology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "eschatology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "epistemology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "axiology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "teleology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "deontology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "onomastics",
+          "tier": "deepcut"
+        },
+        {
+          "word": "sinology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "assyriology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "mycology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "entomology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "ornithology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "ichthyology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "herpetology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "arachnology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "glaciology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "volcanology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "seismology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "etymology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "phonology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "morphology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "epidemiology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "immunology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "hematology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "nephrology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "endocrinology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "rheumatology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "ophthalmology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "toxicology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "pharmacology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "cytology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "histology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "embryology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "astrobiology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "cosmology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "meteorology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "hydrology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "topology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "cryptology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "metrology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "tribology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "kinesiology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "criminology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "sociology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "anthropology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "archaeology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "psychology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "biology",
+          "tier": "deepcut"
+        },
+        {
+          "word": "geology",
+          "tier": "deepcut"
+        }
+      ]
+    },
+    {
+      "id": "one-word-bands",
+      "keywords": [
+        "band",
+        "band name",
+        "bands",
+        "rock band",
+        "musical group"
+      ],
+      "priorityBoost": 25,
+      "answers": [
+        {
+          "word": "autechre",
+          "tier": "deepcut"
+        },
+        {
+          "word": "squarepusher",
+          "tier": "deepcut"
+        },
+        {
+          "word": "kyuss",
+          "tier": "deepcut"
+        },
+        {
+          "word": "neurosis",
+          "tier": "deepcut"
+        },
+        {
+          "word": "mogwai",
+          "tier": "deepcut"
+        },
+        {
+          "word": "stereolab",
+          "tier": "deepcut"
+        },
+        {
+          "word": "portishead",
+          "tier": "deepcut"
+        },
+        {
+          "word": "meshuggah",
+          "tier": "deepcut"
+        },
+        {
+          "word": "opeth",
+          "tier": "deepcut"
+        },
+        {
+          "word": "mastodon",
+          "tier": "deepcut"
+        },
+        {
+          "word": "gojira",
+          "tier": "deepcut"
+        },
+        {
+          "word": "epica",
+          "tier": "deepcut"
+        },
+        {
+          "word": "nightwish",
+          "tier": "deepcut"
+        },
+        {
+          "word": "sepultura",
+          "tier": "deepcut"
+        },
+        {
+          "word": "pantera",
+          "tier": "deepcut"
+        },
+        {
+          "word": "slayer",
+          "tier": "deepcut"
+        },
+        {
+          "word": "megadeth",
+          "tier": "deepcut"
+        },
+        {
+          "word": "anthrax",
+          "tier": "deepcut"
+        },
+        {
+          "word": "sabaton",
+          "tier": "deepcut"
+        },
+        {
+          "word": "powerwolf",
+          "tier": "deepcut"
+        },
+        {
+          "word": "helloween",
+          "tier": "deepcut"
+        },
+        {
+          "word": "haken",
+          "tier": "deepcut"
+        },
+        {
+          "word": "leprous",
+          "tier": "deepcut"
+        },
+        {
+          "word": "periphery",
+          "tier": "deepcut"
+        },
+        {
+          "word": "polyphia",
+          "tier": "deepcut"
+        },
+        {
+          "word": "covet",
+          "tier": "deepcut"
+        },
+        {
+          "word": "caspian",
+          "tier": "deepcut"
+        },
+        {
+          "word": "boris",
+          "tier": "deepcut"
+        },
+        {
+          "word": "baroness",
+          "tier": "deepcut"
+        },
+        {
+          "word": "behemoth",
+          "tier": "deepcut"
+        },
+        {
+          "word": "bathory",
+          "tier": "deepcut"
+        },
+        {
+          "word": "carcass",
+          "tier": "deepcut"
+        },
+        {
+          "word": "amorphis",
+          "tier": "deepcut"
+        },
+        {
+          "word": "wintersun",
+          "tier": "deepcut"
+        },
+        {
+          "word": "ensiferum",
+          "tier": "deepcut"
+        },
+        {
+          "word": "korpiklaani",
+          "tier": "deepcut"
+        },
+        {
+          "word": "finntroll",
+          "tier": "deepcut"
+        },
+        {
+          "word": "eluveitie",
+          "tier": "deepcut"
+        },
+        {
+          "word": "alestorm",
+          "tier": "deepcut"
+        },
+        {
+          "word": "wardruna",
+          "tier": "deepcut"
+        },
+        {
+          "word": "heilung",
+          "tier": "deepcut"
+        },
+        {
+          "word": "slowdive",
+          "tier": "deepcut"
+        },
+        {
+          "word": "pixies",
+          "tier": "deepcut"
+        },
+        {
+          "word": "pavement",
+          "tier": "deepcut"
+        },
+        {
+          "word": "nirvana",
+          "tier": "deepcut"
+        },
+        {
+          "word": "metallica",
+          "tier": "deepcut"
+        },
+        {
+          "word": "radiohead",
+          "tier": "deepcut"
+        },
+        {
+          "word": "coldplay",
+          "tier": "deepcut"
+        },
+        {
+          "word": "queen",
+          "tier": "deepcut"
+        },
+        {
+          "word": "rush",
+          "tier": "deepcut"
+        },
+        {
+          "word": "genesis",
+          "tier": "deepcut"
+        },
+        {
+          "word": "yes",
+          "tier": "deepcut"
+        },
+        {
+          "word": "tool",
+          "tier": "deepcut"
+        },
+        {
+          "word": "korn",
+          "tier": "deepcut"
+        },
+        {
+          "word": "slipknot",
+          "tier": "deepcut"
+        },
+        {
+          "word": "rammstein",
+          "tier": "deepcut"
+        },
+        {
+          "word": "deftones",
+          "tier": "deepcut"
+        },
+        {
+          "word": "incubus",
+          "tier": "deepcut"
+        },
+        {
+          "word": "weezer",
+          "tier": "deepcut"
+        },
+        {
+          "word": "blur",
+          "tier": "deepcut"
+        },
+        {
+          "word": "oasis",
+          "tier": "deepcut"
+        },
+        {
+          "word": "pulp",
+          "tier": "deepcut"
+        },
+        {
+          "word": "suede",
+          "tier": "deepcut"
+        },
+        {
+          "word": "muse",
+          "tier": "deepcut"
+        },
+        {
+          "word": "interpol",
+          "tier": "deepcut"
+        },
+        {
+          "word": "paramore",
+          "tier": "deepcut"
+        },
+        {
+          "word": "evanescence",
+          "tier": "deepcut"
+        },
+        {
+          "word": "toto",
+          "tier": "deepcut"
+        },
+        {
+          "word": "chicago",
+          "tier": "deepcut"
+        },
+        {
+          "word": "boston",
+          "tier": "deepcut"
+        },
+        {
+          "word": "kansas",
+          "tier": "deepcut"
+        },
+        {
+          "word": "journey",
+          "tier": "deepcut"
+        },
+        {
+          "word": "foreigner",
+          "tier": "deepcut"
+        },
+        {
+          "word": "styx",
+          "tier": "deepcut"
+        },
+        {
+          "word": "heart",
+          "tier": "deepcut"
+        },
+        {
+          "word": "blondie",
+          "tier": "deepcut"
+        },
+        {
+          "word": "devo",
+          "tier": "deepcut"
+        },
+        {
+          "word": "inxs",
+          "tier": "deepcut"
+        },
+        {
+          "word": "primus",
+          "tier": "deepcut"
+        },
+        {
+          "word": "ween",
+          "tier": "deepcut"
+        },
+        {
+          "word": "phish",
+          "tier": "deepcut"
+        },
+        {
+          "word": "sublime",
+          "tier": "deepcut"
+        },
+        {
+          "word": "rancid",
+          "tier": "deepcut"
+        },
+        {
+          "word": "nofx",
+          "tier": "deepcut"
+        },
+        {
+          "word": "abba",
+          "tier": "deepcut"
+        },
+        {
+          "word": "roxette",
+          "tier": "deepcut"
+        },
+        {
+          "word": "blackpink",
+          "tier": "deepcut"
+        },
+        {
+          "word": "twice",
+          "tier": "deepcut"
+        },
+        {
+          "word": "bts",
+          "tier": "deepcut"
+        },
+        {
+          "word": "exo",
+          "tier": "deepcut"
+        },
+        {
+          "word": "aespa",
+          "tier": "deepcut"
+        },
+        {
+          "word": "newjeans",
+          "tier": "deepcut"
+        }
+      ]
+    },
+    {
+      "id": "greek-philosophers",
+      "keywords": [
+        "greek philosopher",
+        "philosopher"
+      ],
+      "priorityBoost": 28,
+      "answers": [
+        {
+          "word": "anaximander",
+          "tier": "deepcut"
+        },
+        {
+          "word": "anaximenes",
+          "tier": "deepcut"
+        },
+        {
+          "word": "anaxagoras",
+          "tier": "deepcut"
+        },
+        {
+          "word": "empedocles",
+          "tier": "deepcut"
+        },
+        {
+          "word": "leucippus",
+          "tier": "deepcut"
+        },
+        {
+          "word": "protagoras",
+          "tier": "deepcut"
+        },
+        {
+          "word": "gorgias",
+          "tier": "deepcut"
+        },
+        {
+          "word": "xenophanes",
+          "tier": "deepcut"
+        },
+        {
+          "word": "antisthenes",
+          "tier": "deepcut"
+        },
+        {
+          "word": "aristippus",
+          "tier": "deepcut"
+        },
+        {
+          "word": "theophrastus",
+          "tier": "deepcut"
+        },
+        {
+          "word": "chrysippus",
+          "tier": "deepcut"
+        },
+        {
+          "word": "cleanthes",
+          "tier": "deepcut"
+        },
+        {
+          "word": "carneades",
+          "tier": "deepcut"
+        },
+        {
+          "word": "pyrrho",
+          "tier": "deepcut"
+        },
+        {
+          "word": "iamblichus",
+          "tier": "deepcut"
+        },
+        {
+          "word": "porphyry",
+          "tier": "deepcut"
+        },
+        {
+          "word": "proclus",
+          "tier": "deepcut"
+        },
+        {
+          "word": "plotinus",
+          "tier": "deepcut"
+        },
+        {
+          "word": "hypatia",
+          "tier": "deepcut"
+        },
+        {
+          "word": "zeno of elea",
+          "tier": "deepcut"
+        },
+        {
+          "word": "zeno of citium",
+          "tier": "deepcut"
+        },
+        {
+          "word": "heraclitus",
+          "tier": "deepcut"
+        },
+        {
+          "word": "parmenides",
+          "tier": "deepcut"
+        },
+        {
+          "word": "democritus",
+          "tier": "deepcut"
+        },
+        {
+          "word": "diogenes",
+          "tier": "deepcut"
+        },
+        {
+          "word": "epicurus",
+          "tier": "deepcut"
+        },
+        {
+          "word": "epictetus",
+          "tier": "deepcut"
+        },
+        {
+          "word": "pythagoras",
+          "tier": "deepcut"
+        },
+        {
+          "word": "thales",
+          "tier": "deepcut"
+        },
+        {
+          "word": "socrates",
+          "tier": "deepcut"
+        },
+        {
+          "word": "plato",
+          "tier": "deepcut"
+        },
+        {
+          "word": "aristotle",
+          "tier": "deepcut"
+        }
+      ]
+    },
+    {
+      "id": "medical-scans",
+      "keywords": [
+        "medical scan",
+        "imaging test",
+        "medical imaging"
+      ],
+      "priorityBoost": 30,
+      "answers": [
+        {
+          "word": "elastography",
+          "tier": "deepcut"
+        },
+        {
+          "word": "thermography",
+          "tier": "deepcut"
+        },
+        {
+          "word": "myelography",
+          "tier": "deepcut"
+        },
+        {
+          "word": "cholangiography",
+          "tier": "deepcut"
+        },
+        {
+          "word": "fluoroscopy",
+          "tier": "deepcut"
+        },
+        {
+          "word": "mammography",
+          "tier": "deepcut"
+        },
+        {
+          "word": "angiography",
+          "tier": "deepcut"
+        },
+        {
+          "word": "dexa scan",
+          "tier": "deepcut"
+        },
+        {
+          "word": "spect scan",
+          "tier": "deepcut"
+        },
+        {
+          "word": "echocardiogram",
+          "tier": "deepcut"
+        },
+        {
+          "word": "electroencephalogram",
+          "tier": "deepcut"
+        },
+        {
+          "word": "electromyography",
+          "tier": "deepcut"
+        },
+        {
+          "word": "optical coherence tomography",
+          "tier": "deepcut"
+        },
+        {
+          "word": "positron emission tomography",
+          "tier": "deepcut"
+        },
+        {
+          "word": "pet scan",
+          "tier": "deepcut"
+        },
+        {
+          "word": "ct scan",
+          "tier": "deepcut"
+        },
+        {
+          "word": "fmri",
+          "tier": "deepcut"
+        },
+        {
+          "word": "mri",
+          "tier": "deepcut"
+        },
+        {
+          "word": "ultrasound",
+          "tier": "deepcut"
+        },
+        {
+          "word": "sonogram",
+          "tier": "deepcut"
+        },
+        {
+          "word": "x ray",
+          "tier": "deepcut"
+        },
+        {
+          "word": "endoscopy",
+          "tier": "deepcut"
+        },
+        {
+          "word": "colonoscopy",
+          "tier": "deepcut"
+        }
+      ]
+    },
+    {
+      "id": "martial-arts-belts",
+      "keywords": [
+        "belt rank",
+        "martial arts belt"
+      ],
+      "priorityBoost": 30,
+      "answers": [
+        {
+          "word": "coral belt",
+          "tier": "deepcut"
+        },
+        {
+          "word": "red and white belt",
+          "tier": "deepcut"
+        },
+        {
+          "word": "camo belt",
+          "tier": "deepcut"
+        },
+        {
+          "word": "gold belt",
+          "tier": "deepcut"
+        },
+        {
+          "word": "white sash",
+          "tier": "deepcut"
+        },
+        {
+          "word": "black sash",
+          "tier": "deepcut"
+        },
+        {
+          "word": "first dan",
+          "tier": "deepcut"
+        },
+        {
+          "word": "second dan",
+          "tier": "deepcut"
+        },
+        {
+          "word": "third dan",
+          "tier": "deepcut"
+        },
+        {
+          "word": "fourth dan",
+          "tier": "deepcut"
+        },
+        {
+          "word": "fifth dan",
+          "tier": "deepcut"
+        },
+        {
+          "word": "sixth dan",
+          "tier": "deepcut"
+        },
+        {
+          "word": "seventh dan",
+          "tier": "deepcut"
+        },
+        {
+          "word": "eighth dan",
+          "tier": "deepcut"
+        },
+        {
+          "word": "ninth dan",
+          "tier": "deepcut"
+        },
+        {
+          "word": "tenth dan",
+          "tier": "deepcut"
+        },
+        {
+          "word": "white belt",
+          "tier": "deepcut"
+        },
+        {
+          "word": "yellow belt",
+          "tier": "deepcut"
+        },
+        {
+          "word": "orange belt",
+          "tier": "deepcut"
+        },
+        {
+          "word": "green belt",
+          "tier": "deepcut"
+        },
+        {
+          "word": "blue belt",
+          "tier": "deepcut"
+        },
+        {
+          "word": "purple belt",
+          "tier": "deepcut"
+        },
+        {
+          "word": "red belt",
+          "tier": "deepcut"
+        },
+        {
+          "word": "brown belt",
+          "tier": "deepcut"
+        },
+        {
+          "word": "black belt",
           "tier": "deepcut"
         }
       ]
