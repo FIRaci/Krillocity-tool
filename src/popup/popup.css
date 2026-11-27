@@ -1,0 +1,45 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  width: 390px;
+  max-height: 580px;
+  background: #0a1220;
+  color: #e8f1ff;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hdr { display: flex; justify-content: space-between; align-items: center; }
+.hdr h1 { margin: 0; font-size: 14px; color: #ffd166; }
+.pill { background: rgba(255, 209, 102, 0.16); color: #ffd166; padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 11px; }
+.card { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 8px; }
+.card h2 { margin: 0 0 6px; font-size: 12px; color: #ff9f43; }
+.row { display: flex; gap: 10px; align-items: center; margin-bottom: 4px; }
+.row.space { justify-content: space-between; }
+.stack { display: flex; flex-direction: column; gap: 5px; }
+input[type="text"], input[type="search"], input[type="number"] {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 5px;
+  color: #fff;
+  padding: 4px 6px;
+  font-size: 11.5px;
+}
+input[type="number"] { width: 64px; }
+.list { max-height: 190px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+.entry { background: rgba(0, 0, 0, 0.25); border-radius: 6px; padding: 6px; border: 1px solid rgba(255, 255, 255, 0.08); }
+.entry-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 600; }
+.entry-words { margin-top: 3px; color: #cbd5e1; font-size: 11px; line-height: 1.35; }
+.badge-red { color: #ff5252; }
+.badge-gold { color: #ffd166; }
+.actions { display: flex; gap: 6px; justify-content: space-between; }
+.btn {
+  border: 0; border-radius: 6px; padding: 5px 10px; font-size: 11.5px; font-weight: 700;
+  cursor: pointer; background: #1e293b; color: #e2e8f0; text-align: center;
+}
+.btn.primary { background: #ffd166; color: #0a1220; }
+.btn.danger { background: #991b1b; color: #fff; }
+.del-btn { background: transparent; border: 0; color: #f87171; cursor: pointer; font-weight: 700; }

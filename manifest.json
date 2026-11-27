@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "Krillocity Red & Gold Auto Tool",
+  "version": "1.0.0",
+  "description": "Auto-spam Rare, Deep Cut & One in a Krillion answers on playdaily.org/krillocity and /krillion with offline tricks, Wiki/Wikidata lookup, and a self-learning bank.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://playdaily.org/*",
+    "https://en.wikipedia.org/*",
+    "https://www.wikidata.org/*",
+    "https://query.wikidata.org/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Krillocity Auto Tool"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/data/seed-bank.json"
+      ],
+      "matches": [
+        "https://playdaily.org/*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://playdaily.org/krillocity*",
+        "https://playdaily.org/krillion*"
+      ],
+      "js": [
+        "src/inject/page-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://playdaily.org/krillocity*",
+        "https://playdaily.org/krillion*"
+      ],
+      "css": [
+        "src/content/overlay.css"
+      ],
+      "js": [
+        "src/shared/normalize.js",
+        "src/content/trick-generators.js",
+        "src/content/dom-bridge.js",
+        "src/content/prompt-harvester.js",
+        "src/content/auto-runner.js",
+        "src/content/overlay.js",
+        "src/content/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

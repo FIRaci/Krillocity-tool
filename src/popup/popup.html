@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Krillocity Red & Gold Tool</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hdr">
+    <h1>Krillocity Red &amp; Gold</h1>
+    <span id="stats-pill" class="pill">Loading...</span>
+  </header>
+
+  <section class="card">
+    <h2>Auto Settings</h2>
+    <div class="row">
+      <label><input type="checkbox" id="opt-auto" /> Full Auto</label>
+      <label><input type="checkbox" id="opt-wiki" /> Live Wiki</label>
+      <label><input type="checkbox" id="opt-rg-only" /> Bank R/G Only</label>
+    </div>
+    <div class="row">
+      <label>Pacing (ms): <input type="number" id="opt-delay" min="250" max="1500" step="10" /></label>
+      <label>Max/round: <input type="number" id="opt-max" min="1" max="50" /></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Add / Edit Prompt Hit or Trick</h2>
+    <form id="trick-form" class="stack">
+      <input type="text" id="trick-kw" placeholder="Prompt text OR keyword (e.g. Name a fruit / noodle)" required />
+      <div class="row">
+        <input type="text" id="trick-words" style="flex:1" placeholder="Answers (comma-separated for trick, or 1 answer for prompt)" required />
+        <select id="trick-mode">
+          <option value="trick">Trick Rule</option>
+          <option value="krillion">Prompt: Krillion</option>
+          <option value="deepcut">Prompt: Deep Cut</option>
+          <option value="rare">Prompt: Rare</option>
+        </select>
+      </div>
+      <button type="submit" class="btn primary">+ Save Entry</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="row space">
+      <h2>Learned &amp; Seed Bank</h2>
+      <select id="tier-filter">
+        <option value="all">All</option>
+        <option value="krillion">Krillion</option>
+        <option value="deepcut">Deep Cut</option>
+        <option value="rare">Rare</option>
+        <option value="tricks">Tricks</option>
+        <option value="seed">Seed</option>
+      </select>
+      <input type="search" id="search-box" placeholder="Search..." />
+    </div>
+    <div id="bank-list" class="list"></div>
+  </section>
+
+  <footer class="actions">
+    <button type="button" id="btn-export" class="btn">Export JSON</button>
+    <label class="btn file-lbl">Import JSON<input type="file" id="file-import" accept=".json" hidden /></label>
+    <button type="button" id="btn-reset" class="btn danger">Reset</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
